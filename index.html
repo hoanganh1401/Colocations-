@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Học collocations</title>
+<meta name="claude:search" content="Vietnamese-language trainer for 497 common English collocations grouped under 21 verbs (make, take, get, have...). The learner does short daily sessions with flashcards, verb-choice and typing exercises scheduled by spaced repetition, plays a 60-second speed quiz, and browses a searchable list with IPA, audio and example sentences. Lilac page with interlocking orange and white word blocks; like Anki or Quizlet for collocations.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Noto+Sans:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#c9b8ff,#1b1333);--ink:light-dark(#1b0f36,#efe9ff);--soft:light-dark(#4b3d70,#b9aade);--card:light-dark(#fff,#2b2050);--line:light-dark(#d9d0f2,#493a78);--v:light-dark(#ff5a2b,#ff6a3d);--vi:#1b0f36;--btn:light-dark(#1b0f36,#efe9ff);--bti:light-dark(#fff,#1b0f36);--ok:light-dark(#00705c,#5fe0c2);--okb:light-dark(#d2f5ec,#0f4a40);--no:light-dark(#b0124a,#ff9dbd);--nob:light-dark(#ffdfe9,#5a1636)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+nav,main{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+nav{display:flex;gap:4px;padding-block:14px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:99px;min-height:44px}
+nav a[aria-current]{background:var(--btn);color:var(--bti)}
+main{padding-block:8px 56px}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-weight:800;font-size:24px;line-height:1.2;margin:44px 0 14px}
+p{margin:0 0 12px;max-width:62ch}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;background:var(--card);font-weight:600}
+button:hover{filter:brightness(.96)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.go{background:var(--btn);color:var(--bti);font-size:18px;padding:14px 28px}
+.go:hover{filter:none;opacity:.88}
+.plain{background:none;text-decoration:underline;text-underline-offset:4px;padding-inline:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.soft{color:var(--soft)}.ipa{font-family:"Noto Sans",system-ui,sans-serif;color:var(--soft)}
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-block:20px}
+.nums{display:flex;gap:28px;margin:20px 0}.nums b{display:block;font-size:44px;font-weight:800;line-height:1}
+.pair{display:inline-flex;align-items:stretch;font-weight:800;line-height:1.15;font-size:clamp(24px,4.6vw,40px);text-align:left;max-width:100%}
+.pair>*{padding:.55em .6em;display:flex;align-items:center}
+.pair .v{background:var(--v);color:var(--vi);border-radius:.4em 0 0 .4em;position:relative;z-index:1;flex:none}
+.pair .v::after{content:"";position:absolute;right:-.3em;top:50%;width:.62em;height:.62em;margin-top:-.31em;border-radius:50%;background:inherit}
+.pair .r{background:var(--card);border-radius:0 .4em .4em 0;padding-left:.75em;box-shadow:inset 0 0 0 2px var(--line)}
+.pair .v.gap{background:var(--bg);box-shadow:inset 0 0 0 3px var(--soft);color:transparent;min-width:3.2em}
+.pair .v.gap::after{background:var(--bg);box-shadow:inset -3px 0 0 var(--soft)}
+.next{display:grid;gap:14px;justify-items:start}
+.next .pair{font-size:clamp(28px,4.2vw,46px)}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:10px}
+.groups button{text-align:left;padding:14px;display:grid;gap:8px}
+.groups b{font-size:21px;font-weight:800;line-height:1.1}
+.groups small{font-size:14px;font-weight:500;color:var(--soft)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}.bar i{background:var(--v)}
+.set{background:var(--card);border-radius:18px;padding:18px 20px;display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center}
+.set label{display:flex;gap:10px;align-items:center;min-height:44px}
+select,input[type=text],input[type=search]{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;font-size:16px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--v)}
+.stage{max-width:720px;margin:auto}
+.top{display:flex;gap:14px;align-items:center;margin-bottom:22px}.top .bar{flex:1;background:var(--card)}
+.q{display:grid;gap:18px;justify-items:center;text-align:center}
+.q .ask{font-size:clamp(22px,3.4vw,28px);font-weight:600;line-height:1.3;margin:0}
+.ex{font-size:18px;margin:0}mark{background:none;color:inherit;font-weight:700;border-bottom:3px solid var(--v)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.opts button{font-size:19px;min-height:62px;font-weight:800;border:3px solid transparent}
+.opts.verbs button{background:var(--v);color:var(--vi)}
+.opts button:disabled{cursor:default;opacity:.45;filter:none}
+.opts button.right{opacity:1;background:var(--okb);color:var(--ok);border-color:var(--ok)}
+.opts button.bad{opacity:1;background:var(--nob);color:var(--no);border-color:var(--no)}
+.fb{width:100%;background:var(--card);border-radius:18px;padding:18px 20px;text-align:left;display:grid;gap:10px}
+.fb strong{font-size:18px}.good{color:var(--ok)}.wrong{color:var(--no)}
+form{display:flex;gap:10px;width:100%;flex-wrap:wrap}form input{flex:1 1 220px;font-size:20px!important;min-height:56px}
+.note{margin:0;font-weight:600}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1 1 220px}
+.list{background:var(--card);border-radius:18px;overflow:hidden}
+.it{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:4px 14px;padding:12px 14px;border-top:1px solid var(--line);align-items:center}
+.it:first-child{border:0}.it b{font-size:18px}.it b i{font-style:normal;background:var(--v);color:var(--vi);border-radius:6px;padding:0 6px}
+.it p{margin:0;font-size:15px}.it .m{font-weight:600;font-size:16px}.it .ipa{font-size:15px;display:block}
+.it .st{background:none;font-size:14px;padding:6px 10px;border:2px solid var(--line);white-space:nowrap}
+.it .st.on{background:var(--okb);color:var(--ok);border-color:transparent}
+.say{width:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--bg)}.next .say,.q>.row .say{background:var(--card)}.say svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hv .m,.he .en{filter:blur(7px);cursor:pointer}.hv .m.show,.he .en.show{filter:none}.he .it .x{visibility:hidden}
+.big{font-size:72px;font-weight:800;line-height:1}
+@media(max-width:700px){.home{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:4px}.next{order:-1}nav a{padding:10px 12px}.it{grid-template-columns:44px minmax(0,1fr) auto}.it .d{grid-column:2/4;grid-row:2}.groups{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+@media(prefers-reduced-motion:no-preference){.snap{animation:s .22s ease-out}@keyframes s{from{transform:translateX(-22px)}}}
+</style></head><body>
+<nav aria-label="Chính"><a href="#home">Học</a><a href="#speed">Phản xạ 60 giây</a><a href="#list">Danh sách</a></nav>
+<main id="app"><h1>Học collocations</h1></main>
+<script id="data" type="text/plain">
+#make|meɪk
+a decision|ə dɪˈsɪʒ.ən|Đưa ra quyết định|We need to [make a decision] by Friday.
+progress|ˈprəʊ.gres|Có sự tiến bộ|Her English is [making progress] every week.
+an effort|ən ˈef.ət|Nỗ lực|He [made an effort] to arrive on time.
+a mistake|ə mɪˈsteɪk|Mắc lỗi|Everyone [makes a mistake] now and then.
+a difference|ə ˈdɪf.ər.əns|Tạo ra sự khác biệt|Small habits can [make a difference].
+a contribution|ə ˌkɒn.trɪˈbjuː.ʃən|Đóng góp|She [made a contribution] to the local library.
+an impression|ən ɪmˈpreʃ.ən|Gây ấn tượng|He [made an impression] at the interview.
+a living|ə ˈlɪv.ɪŋ|Kiếm sống|They [make a living] by selling flowers.
+a promise|ə ˈprɒm.ɪs|Đưa ra lời hứa|I [made a promise] to call Mum every day.
+an excuse|ən ɪkˈskjuːs|Viện cớ|He always [makes an excuse] when he is late.
+a suggestion|ə səˈdʒes.tʃən|Đưa ra đề xuất|May I [make a suggestion]?
+a commitment|ə kəˈmɪt.mənt|Đưa ra cam kết|The company [made a commitment] to cut waste.
+an appointment|ən əˈpɔɪnt.mənt|Đặt lịch hẹn|I'd like to [make an appointment] with the dentist.
+a complaint|ə kəmˈpleɪnt|Đưa ra lời phàn nàn|The guests [made a complaint] about the noise.
+an exception|ən ɪkˈsep.ʃən|Tạo ngoại lệ|We can [make an exception] just this once.
+an assumption|ən əˈsʌmp.ʃən|Đưa ra giả định|Don't [make an assumption] before you see the facts.
+an attempt|ən əˈtempt|Thử, cố gắng thực hiện|She [made an attempt] to fix the bike herself.
+a prediction|ə prɪˈdɪk.ʃən|Đưa ra dự đoán|It's hard to [make a prediction] about the weather.
+a profit|ə ˈprɒf.ɪt|Kiếm lợi nhuận|The café [made a profit] in its first year.
+a loss|ə lɒs|Chịu thua lỗ|The shop [made a loss] last winter.
+arrangements|əˈreɪndʒ.mənts|Sắp xếp|We're [making arrangements] for the wedding.
+a reservation|ə ˌrez.əˈveɪ.ʃən|Đặt chỗ trước|I [made a reservation] for two at seven.
+a choice|ə tʃɔɪs|Đưa ra lựa chọn|You have to [make a choice] between the two jobs.
+a statement|ə ˈsteɪt.mənt|Đưa ra tuyên bố|The minister will [make a statement] tonight.
+a discovery|ə dɪˈskʌv.ər.i|Tìm ra phát hiện mới|Scientists [made a discovery] deep in the ocean.
+a sacrifice|ə ˈsæk.rɪ.faɪs|Chấp nhận hy sinh|His parents [made a sacrifice] to pay for his studies.
+a comparison|ə kəmˈpær.ɪ.sən|So sánh|Let's [make a comparison] between the two phones.
+ends meet|endz miːt|Xoay xở đủ sống|With three children, it's hard to [make ends meet].
+the most of|ðə məʊst əv|Tận dụng tối đa|[Make the most of] your time at university.
+#take|teɪk
+responsibility|rɪˌspɒn.səˈbɪl.ə.ti|Chịu trách nhiệm|You must [take responsibility] for your actions.
+a risk|ə rɪsk|Chấp nhận rủi ro|She [took a risk] and started her own business.
+advantage of|ədˈvɑːn.tɪdʒ əv|Tận dụng|[Take advantage of] the free trial.
+action|ˈæk.ʃən|Hành động|We must [take action] before it's too late.
+a break|ə breɪk|Nghỉ giải lao|Let's [take a break] for ten minutes.
+notes|nəʊts|Ghi chép|I always [take notes] in class.
+into account|ˈɪn.tuː əˈkaʊnt|Cân nhắc, xem xét|You should [take into account] the cost of living.
+part in|pɑːt ɪn|Tham gia|Over 200 students [took part in] the race.
+control of|kənˈtrəʊl əv|Kiểm soát|It's time to [take control of] your finances.
+the initiative|ði ɪˈnɪʃ.ə.tɪv|Chủ động|She [took the initiative] and called the client.
+a closer look|ə ˈkləʊ.sə lʊk|Xem xét kỹ hơn|Let's [take a closer look] at these results.
+precautions|prɪˈkɔː.ʃənz|Thực hiện phòng ngừa|[Take precautions] when you travel alone at night.
+place|pleɪs|Diễn ra|The festival [takes place] every spring.
+effect|ɪˈfekt|Có hiệu lực|The new law [takes effect] in January.
+measures|ˈmeʒ.əz|Thực hiện các biện pháp|The city is [taking measures] to reduce traffic.
+a chance|ə tʃɑːns|Thử vận may|I [took a chance] and bought the last ticket.
+pride in|praɪd ɪn|Tự hào về|He [takes pride in] his cooking.
+an interest in|ən ˈɪn.trəst ɪn|Quan tâm đến|She [took an interest in] photography.
+care of|keər əv|Chăm sóc|Who will [take care of] the dog?
+a step forward|ə step ˈfɔː.wəd|Tiến thêm một bước|The team [took a step forward] with this design.
+something for granted|ˈsʌm.θɪŋ fə ˈgrɑːn.tɪd|Coi là hiển nhiên|We often [take clean water for granted].
+a deep breath|ə diːp breθ|Hít một hơi thật sâu|[Take a deep breath] and relax.
+a test|ə test|Làm bài kiểm tra|We have to [take a test] on Monday.
+a nap|ə næp|Chợp mắt|Grandpa [takes a nap] after lunch.
+medication|ˌmed.ɪˈkeɪ.ʃən|Dùng thuốc|Are you [taking medication] for your allergy?
+a toll on|ə təʊl ɒn|Gây ảnh hưởng tiêu cực đến|Stress can [take a toll on] your health.
+priority over|praɪˈɒr.ə.ti ˈəʊ.və|Được ưu tiên hơn|Safety must [take priority over] speed.
+the lead|ðə liːd|Dẫn đầu|Our team [took the lead] in the second half.
+#get|get
+permission|pəˈmɪʃ.ən|Được cho phép|You need to [get permission] to park here.
+a promotion|ə prəˈməʊ.ʃən|Được thăng chức|She [got a promotion] after two years.
+a job|ə dʒɒb|Có được công việc|He [got a job] at a bank.
+a degree|ə dɪˈgriː|Lấy bằng cấp|I want to [get a degree] in law.
+involved in|ɪnˈvɒlvd ɪn|Tham gia vào|How did you [get involved in] this project?
+ready|ˈred.i|Chuẩn bị sẵn sàng|[Get ready], the bus is coming!
+better|ˈbet.ə|Trở nên tốt hơn|I hope you [get better] soon.
+in touch with|ɪn tʌtʃ wɪð|Liên lạc với|How can I [get in touch with] the manager?
+access to|ˈæk.ses tuː|Có quyền tiếp cận|Members [get access to] the pool.
+into trouble|ˈɪn.tuː ˈtrʌb.əl|Gặp rắc rối|He [got into trouble] for lying.
+a chance|ə tʃɑːns|Có cơ hội|I never [got a chance] to say goodbye.
+the impression|ði ɪmˈpreʃ.ən|Có ấn tượng rằng|I [got the impression] that he was tired.
+married|ˈmær.id|Kết hôn|They [got married] in Da Lat.
+divorced|dɪˈvɔːst|Ly hôn|Her parents [got divorced] when she was ten.
+lost|lɒst|Bị lạc|We [got lost] in the old town.
+dressed|drest|Mặc quần áo|[Get dressed], we're leaving in five minutes.
+stuck|stʌk|Bị mắc kẹt|We [got stuck] in the lift.
+confused|kənˈfjuːzd|Trở nên bối rối|I [get confused] by all these buttons.
+frustrated|frʌsˈtreɪ.tɪd|Cảm thấy nản lòng|Don't [get frustrated] if you fail at first.
+distracted|dɪˈstræk.tɪd|Bị mất tập trung|I [get distracted] by my phone.
+carried away|ˌkær.id əˈweɪ|Quá phấn khích|I [got carried away] and bought six shirts.
+rid of|rɪd əv|Loại bỏ|It's time to [get rid of] these old shoes.
+used to|juːst tuː|Dần quen với|You'll soon [get used to] the cold.
+started|ˈstɑː.tɪd|Bắt đầu|Let's [get started] right away.
+some rest|səm rest|Nghỉ ngơi một chút|You look tired. Go and [get some rest].
+enough sleep|ɪˈnʌf sliːp|Ngủ đủ giấc|Teenagers often don't [get enough sleep].
+a refund|ə ˈriː.fʌnd|Được hoàn tiền|I took the shoes back and [got a refund].
+a discount|ə ˈdɪs.kaʊnt|Được giảm giá|Students [get a discount] on tickets.
+things done|θɪŋz dʌn|Hoàn thành công việc|She knows how to [get things done].
+a grip|ə grɪp|Lấy lại bình tĩnh, tự chủ|[Get a grip]! It's only a spider.
+the hang of|ðə hæŋ əv|Dần nắm được cách làm|You'll [get the hang of] driving soon.
+the message|ðə ˈmes.ɪdʒ|Hiểu được thông điệp|I didn't reply, so he [got the message].
+revenge|rɪˈvendʒ|Trả thù|In the film, he wants to [get revenge] for his brother.
+cold feet|kəʊld fiːt|Chùn bước vì lo sợ|He [got cold feet] before the wedding.
+out of hand|aʊt əv hænd|Vượt khỏi kiểm soát|The party [got out of hand].
+a sense of|ə sens əv|Có được cảm nhận về|Walk around to [get a sense of] the city.
+#have|hæv
+an impact on|ən ˈɪm.pækt ɒn|Có tác động đến|Social media [has an impact on] teenagers.
+an influence on|ən ˈɪn.flu.əns ɒn|Có ảnh hưởng đến|My teacher [had an influence on] my career.
+difficulty|ˈdɪf.ɪ.kəl.ti|Gặp khó khăn|I [have difficulty] sleeping in hot weather.
+an opportunity|ən ˌɒp.əˈtʃuː.nə.ti|Có cơ hội|We [had an opportunity] to visit Japan.
+a good time|ə gʊd taɪm|Có khoảng thời gian vui vẻ|Did you [have a good time] at the beach?
+a look|ə lʊk|Xem qua|Can I [have a look] at your notes?
+a discussion|ə dɪˈskʌʃ.ən|Có cuộc thảo luận|We [had a discussion] about the budget.
+an argument|ən ˈɑːg.jə.mənt|Có cuộc tranh cãi|They [had an argument] about money.
+second thoughts|ˌsek.ənd ˈθɔːts|Cân nhắc lại|I'm [having second thoughts] about moving abroad.
+a tendency to|ə ˈten.dən.si tuː|Có xu hướng|He [has a tendency to] talk too fast.
+a preference for|ə ˈpref.ər.əns fɔː|Ưa thích hơn|I [have a preference for] green tea.
+a passion for|ə ˈpæʃ.ən fɔː|Có niềm đam mê với|She [has a passion for] music.
+access to|ˈæk.ses tuː|Có quyền tiếp cận|All pupils [have access to] a computer.
+doubts about|daʊts əˈbaʊt|Có nghi ngờ về|I [have doubts about] this plan.
+a point|ə pɔɪnt|Có lý|You [have a point]; it is too expensive.
+a say in|ə seɪ ɪn|Có tiếng nói trong|Workers should [have a say in] company decisions.
+a headache|ə ˈhed.eɪk|Bị đau đầu|I [have a headache], so I'm going to bed.
+a nightmare|ə ˈnaɪt.meər|Gặp ác mộng|My son [had a nightmare] last night.
+a rest|ə rest|Nghỉ ngơi|Sit down and [have a rest].
+a meal|ə miːl|Dùng bữa|We [had a meal] by the river.
+a shower|ə ˈʃaʊ.ə|Tắm vòi sen|I [have a shower] every morning.
+a problem with|ə ˈprɒb.ləm wɪð|Gặp vấn đề với|I [have a problem with] my internet connection.
+#do|duː
+homework|ˈhəʊm.wɜːk|Làm bài tập về nhà|She [does homework] before dinner.
+research|rɪˈsɜːtʃ|Tiến hành nghiên cứu|He is [doing research] on sea turtles.
+business|ˈbɪz.nɪs|Kinh doanh|We [do business] with companies in Korea.
+exercise|ˈek.sə.saɪz|Tập thể dục|My father [does exercise] every morning.
+the dishes|ðə ˈdɪʃ.ɪz|Rửa bát|I cooked, so you [do the dishes].
+housework|ˈhaʊs.wɜːk|Làm việc nhà|We [do housework] together on Sundays.
+someone a favour|ˈsʌm.wʌn ə ˈfeɪ.və|Giúp ai đó một việc|Could you [do me a favour] and close the window?
+damage to|ˈdæm.ɪdʒ tuː|Gây thiệt hại cho|The storm [did damage to] many houses.
+one's best|wʌnz best|Cố gắng hết sức|Just [do your best] in the exam.
+a good job|ə gʊd dʒɒb|Làm tốt công việc|You [did a good job] on this report.
+the right thing|ðə raɪt θɪŋ|Làm điều đúng đắn|She [did the right thing] and told the truth.
+harm to|hɑːm tuː|Gây hại cho|Plastic bags [do harm to] sea animals.
+justice to|ˈdʒʌs.tɪs tuː|Thể hiện đúng giá trị của|This photo doesn't [do justice to] the view.
+the laundry|ðə ˈlɔːn.dri|Giặt quần áo|I [do the laundry] twice a week.
+the shopping|ðə ˈʃɒp.ɪŋ|Đi mua sắm|Dad [does the shopping] on Saturdays.
+the cooking|ðə ˈkʊk.ɪŋ|Nấu ăn|Who [does the cooking] in your family?
+the cleaning|ðə ˈkliː.nɪŋ|Dọn dẹp|We take turns to [do the cleaning].
+the washing-up|ðə ˌwɒʃ.ɪŋˈʌp|Rửa bát đĩa|It's your turn to [do the washing-up].
+paperwork|ˈpeɪ.pə.wɜːk|Xử lý giấy tờ|I spent all morning [doing paperwork].
+charity work|ˈtʃær.ə.ti wɜːk|Làm công việc từ thiện|She [does charity work] at a hospital.
+a course|ə kɔːs|Tham gia một khóa học|I'm [doing a course] in web design.
+a survey|ə ˈsɜː.veɪ|Thực hiện khảo sát|The class [did a survey] about eating habits.
+a calculation|ə ˌkæl.kjəˈleɪ.ʃən|Thực hiện phép tính|He [did a calculation] on the back of an envelope.
+one's duty|wʌnz ˈdʒuː.ti|Thực hiện bổn phận|The soldiers were only [doing their duty].
+the trick|ðə trɪk|Phát huy tác dụng|A little lemon juice should [do the trick].
+a good deed|ə gʊd diːd|Làm việc tốt|The boy [did a good deed] by helping his neighbour.
+a favour for|ə ˈfeɪ.və fɔː|Giúp đỡ ai đó|I [did a favour for] an old friend.
+a workout|ə ˈwɜː.kaʊt|Thực hiện một buổi tập luyện|I [do a workout] at home before work.
+the ironing|ði ˈaɪə.nɪŋ|Là quần áo|He listens to podcasts while [doing the ironing].
+one's hair|wʌnz heə|Làm tóc, tạo kiểu tóc|She is [doing her hair] for the party.
+one's makeup|wʌnz ˈmeɪk.ʌp|Trang điểm|It takes me ten minutes to [do my makeup].
+#keep|kiːp
+a promise|ə ˈprɒm.ɪs|Giữ lời hứa|He always [keeps a promise].
+a secret|ə ˈsiː.krət|Giữ bí mật|Can you [keep a secret]?
+in touch|ɪn tʌtʃ|Giữ liên lạc|Let's [keep in touch] after graduation.
+calm|kɑːm|Giữ bình tĩnh|[Keep calm] and call for help.
+an eye on|ən aɪ ɒn|Để mắt đến|Please [keep an eye on] my bag.
+a record of|ə ˈrek.ɔːd əv|Lưu giữ hồ sơ về|[Keep a record of] everything you spend.
+a diary|ə ˈdaɪə.ri|Viết nhật ký|I've [kept a diary] since I was twelve.
+a distance|ə ˈdɪs.təns|Giữ khoảng cách|[Keep a distance] from the car in front.
+control of|kənˈtrəʊl əv|Duy trì quyền kiểm soát|The driver managed to [keep control of] the car.
+the peace|ðə piːs|Giữ hòa bình|UN troops were sent to [keep the peace].
+an open mind|ən ˈəʊ.pən maɪnd|Tư duy cởi mở|[Keep an open mind] when you meet new people.
+track of|træk əv|Theo dõi|This app helps me [keep track of] my tasks.
+pace with|peɪs wɪð|Bắt kịp tốc độ của|Salaries haven't [kept pace with] prices.
+up with|ʌp wɪð|Theo kịp|Slow down! I can't [keep up with] you.
+in mind|ɪn maɪnd|Ghi nhớ|[Keep in mind] that the shop closes at six.
+fit|fɪt|Giữ gìn vóc dáng, sức khỏe|She swims to [keep fit].
+quiet|ˈkwaɪ.ət|Giữ im lặng|Please [keep quiet] in the library.
+someone company|ˈsʌm.wʌn ˈkʌm.pə.ni|Ở bên bầu bạn với ai|The cat [keeps my grandmother company].
+a low profile|ə ləʊ ˈprəʊ.faɪl|Giữ thái độ kín đáo|The singer has [kept a low profile] this year.
+one's word|wʌnz wɜːd|Giữ lời|She [kept her word] and paid me back.
+one's balance|wʌnz ˈbæl.əns|Giữ thăng bằng|It's hard to [keep your balance] on ice.
+one's temper|wʌnz ˈtem.pə|Kiềm chế cơn nóng|He [kept his temper] during the argument.
+out of trouble|aʊt əv ˈtrʌb.əl|Tránh xa rắc rối|Sport helps kids [keep out of trouble].
+something at bay|ˈsʌm.θɪŋ ət beɪ|Ngăn điều gì đến gần hoặc gây hại|Enough sleep helps [keep colds at bay].
+#give|gɪv
+advice|ədˈvaɪs|Đưa ra lời khuyên|My sister always [gives advice] when I need it.
+permission|pəˈmɪʃ.ən|Cho phép|The school [gave permission] for the trip.
+a presentation|ə ˌprez.ənˈteɪ.ʃən|Thuyết trình|I have to [give a presentation] tomorrow.
+an example|ən ɪgˈzɑːm.pəl|Đưa ra ví dụ|Can you [give an example]?
+someone a hand|ˈsʌm.wʌn ə hænd|Giúp đỡ ai|Can you [give me a hand] with this table?
+priority to|praɪˈɒr.ə.ti tuː|Ưu tiên|Please [give priority to] elderly passengers.
+an explanation|ən ˌek.spləˈneɪ.ʃən|Đưa ra giải thích|He never [gave an explanation] for his absence.
+a warning|ə ˈwɔː.nɪŋ|Đưa ra cảnh báo|The referee [gave a warning] to both players.
+a compliment|ə ˈkɒm.plɪ.mənt|Đưa ra lời khen|It's nice to [give a compliment] to a colleague.
+an answer|ən ˈɑːn.sə|Đưa ra câu trả lời|I'll [give an answer] by tomorrow.
+rise to|raɪz tuː|Dẫn đến, gây ra|The news [gave rise to] many rumours.
+birth to|bɜːθ tuː|Sinh ra|She [gave birth to] twins last night.
+feedback|ˈfiːd.bæk|Đưa ra phản hồi|Our teacher [gives feedback] on every essay.
+instructions|ɪnˈstrʌk.ʃənz|Đưa ra hướng dẫn|The coach [gave instructions] before the match.
+directions|daɪˈrek.ʃənz|Chỉ đường|A kind man [gave directions] to the station.
+evidence|ˈev.ɪ.dəns|Đưa ra lời khai|Two witnesses [gave evidence] in court.
+a speech|ə spiːtʃ|Phát biểu|The bride's father [gave a speech].
+a demonstration|ə ˌdem.ənˈstreɪ.ʃən|Trình diễn|The chef [gave a demonstration] of knife skills.
+consent|kənˈsent|Đưa ra sự đồng thuận|Parents must [give consent] before the trip.
+notice|ˈnəʊ.tɪs|Thông báo trước một cách chính thức|You must [give notice] a month before you leave.
+encouragement|ɪnˈkʌr.ɪdʒ.mənt|Động viên|Good coaches [give encouragement] to every player.
+someone a lift|ˈsʌm.wʌn ə lɪft|Cho ai đó đi nhờ xe|Could you [give me a lift] to the airport?
+something a try|ˈsʌm.θɪŋ ə traɪ|Thử làm điều gì|I've never surfed, but I'll [give it a try].
+way to|weɪ tuː|Nhường chỗ cho|Drivers must [give way to] pedestrians here.
+someone a hard time|ˈsʌm.wʌn ə hɑːd taɪm|Gây khó dễ cho ai|His friends [gave him a hard time] about his haircut.
+#break|breɪk
+a promise|ə ˈprɒm.ɪs|Thất hứa|I would never [break a promise] to you.
+the law|ðə lɔː|Vi phạm pháp luật|He didn't know he was [breaking the law].
+the rules|ðə ruːlz|Vi phạm quy tắc|Players who [break the rules] must leave.
+a habit|ə ˈhæb.ɪt|Từ bỏ một thói quen|It takes time to [break a habit].
+a record|ə ˈrek.ɔːd|Phá kỷ lục|She [broke a record] in the 100 metres.
+the silence|ðə ˈsaɪ.ləns|Phá vỡ sự im lặng|A loud laugh [broke the silence].
+someone's heart|ˈsʌm.wʌnz hɑːt|Làm ai đó đau lòng|It [broke my heart] to leave the dog behind.
+the ice|ði aɪs|Phá tan sự ngượng ngùng|He told a joke to [break the ice].
+a contract|ə ˈkɒn.trækt|Vi phạm hợp đồng|You may be fined if you [break a contract].
+the news|ðə njuːz|Báo tin|Who will [break the news] to his family?
+a cycle|ə ˈsaɪ.kəl|Phá vỡ vòng lặp|Education can [break a cycle] of poverty.
+a barrier|ə ˈbær.i.ə|Phá bỏ rào cản|She [broke a barrier] as the first female pilot there.
+a bone|ə bəʊn|Bị gãy xương|I've never [broken a bone].
+a code|ə kəʊd|Giải mã|It took them years to [break a code] like that.
+a link|ə lɪŋk|Phá vỡ mối liên kết|Vaccines [break a link] in the chain of infection.
+a tradition|ə trəˈdɪʃ.ən|Phá vỡ truyền thống|They [broke a tradition] by marrying in jeans.
+a stereotype|ə ˈster.i.ə.taɪp|Phá bỏ định kiến|The film [breaks a stereotype] about older women.
+a deadlock|ə ˈded.lɒk|Phá vỡ thế bế tắc|A new offer could [break a deadlock] in the talks.
+a taboo|ə təˈbuː|Phá bỏ điều cấm kỵ|The book [broke a taboo] about mental illness.
+a pattern|ə ˈpæt.ən|Phá vỡ khuôn mẫu|She wants to [break a pattern] of late nights.
+a spell|ə spel|Phá bỏ bùa phép|Only a kiss could [break a spell] so strong.
+new ground|njuː graʊnd|Tiên phong|Their research [breaks new ground] in medicine.
+even|ˈiː.vən|Hòa vốn|The restaurant [broke even] after a year.
+free from|friː frəm|Thoát khỏi sự ràng buộc|He wants to [break free from] his old life.
+into tears|ˈɪn.tuː tɪəz|Bật khóc|She [broke into tears] when she heard the song.
+into a sweat|ˈɪn.tuː ə swet|Bắt đầu đổ mồ hôi|He [broke into a sweat] when he saw the bill.
+#pay|peɪ
+attention to|əˈten.ʃən tuː|Chú ý đến|[Pay attention to] the road signs.
+a visit to|ə ˈvɪz.ɪt tuː|Ghé thăm|We [paid a visit to] our grandparents.
+a fine|ə faɪn|Nộp tiền phạt|He [paid a fine] for speeding.
+the price|ðə praɪs|Trả giá|He [paid the price] for his laziness.
+tribute to|ˈtrɪb.juːt tuː|Tôn vinh, tưởng nhớ|Fans [paid tribute to] the late singer.
+the bill|ðə bɪl|Thanh toán hóa đơn|Let me [pay the bill] tonight.
+taxes|ˈtæk.sɪz|Đóng thuế|Everyone who earns money must [pay taxes].
+a deposit|ə dɪˈpɒz.ɪt|Đặt cọc|You [pay a deposit] when you rent a flat.
+a compliment|ə ˈkɒm.plɪ.mənt|Đưa ra lời khen|He [paid a compliment] to the cook.
+interest|ˈɪn.trəst|Trả tiền lãi|We [pay interest] on our home loan.
+the rent|ðə rent|Trả tiền thuê nhà|I [pay the rent] on the first of the month.
+a fee|ə fiː|Trả một khoản phí|Visitors [pay a fee] to enter the park.
+a debt|ə det|Trả nợ|It took him five years to [pay a debt] to the bank.
+a penalty|ə ˈpen.əl.ti|Chịu khoản phạt|You [pay a penalty] if you cancel late.
+compensation|ˌkɒm.penˈseɪ.ʃən|Bồi thường|The airline had to [pay compensation] for the delay.
+a premium|ə ˈpriː.mi.əm|Trả phí bảo hiểm|Young drivers [pay a premium] of $900 for car insurance.
+tuition fees|tʃuːˈɪʃ.ən fiːz|Đóng học phí|She works at night to [pay tuition fees].
+a ransom|ə ˈræn.səm|Trả tiền chuộc|The family refused to [pay a ransom].
+the fare|ðə feə|Trả tiền vé xe, tàu|I didn't have enough cash to [pay the fare].
+a commission|ə kəˈmɪʃ.ən|Trả tiền hoa hồng|Sellers [pay a commission] of 5% to the website.
+a salary|ə ˈsæl.ər.i|Trả lương|The company [pays a salary] at the end of each month.
+the balance|ðə ˈbæl.əns|Thanh toán tiền còn lại|You can [pay the balance] when the sofa arrives.
+in advance|ɪn ədˈvɑːns|Thanh toán trước|You need to [pay in advance] for the tour.
+in instalments|ɪn ɪnˈstɔːl.mənts|Trả góp|You can [pay in instalments] over twelve months.
+in full|ɪn fʊl|Thanh toán toàn bộ|Please [pay in full] before the course begins.
+dividends|ˈdɪv.ɪ.dendz|Mang lại kết quả tốt|All that practice will [pay dividends] in the exam.
+#set|set
+a goal|ə gəʊl|Đặt mục tiêu|[Set a goal] and write it down.
+a deadline|ə ˈded.laɪn|Đặt thời hạn|My boss [set a deadline] for the report.
+an example|ən ɪgˈzɑːm.pəl|Làm gương|Parents should [set an example] for their children.
+priorities|praɪˈɒr.ə.tiz|Xác định thứ tự ưu tiên|You can't do it all, so [set priorities].
+a standard|ə ˈstæn.dəd|Thiết lập tiêu chuẩn|This hotel [sets a standard] for good service.
+a record|ə ˈrek.ɔːd|Lập kỷ lục|He [set a record] for the marathon.
+boundaries|ˈbaʊn.dər.iz|Thiết lập ranh giới|It's healthy to [set boundaries] at work.
+a limit|ə ˈlɪm.ɪt|Đặt giới hạn|We [set a limit] of one hour of TV a day.
+the tone|ðə təʊn|Định hình bầu không khí|Her warm welcome [set the tone] for the evening.
+a target|ə ˈtɑː.gɪt|Đặt chỉ tiêu|The team [set a target] of 100 sales a week.
+a date|ə deɪt|Ấn định ngày|Have you [set a date] for the wedding?
+the stage for|ðə steɪdʒ fə|Tạo tiền đề cho|The talks [set the stage for] a peace deal.
+a precedent|ə ˈpres.ɪ.dənt|Tạo ra tiền lệ|This case could [set a precedent].
+a budget|ə ˈbʌdʒ.ɪt|Lập ngân sách|[Set a budget] before you go shopping.
+a price|ə praɪs|Định giá|They [set a price] of $20 for each ticket.
+an agenda|ən əˈdʒen.də|Lập chương trình nghị sự|Let's [set an agenda] for Monday's meeting.
+a timetable|ə ˈtaɪmˌteɪ.bəl|Lập thời gian biểu|The government [set a timetable] for the changes.
+a trap|ə træp|Đặt bẫy|The police [set a trap] for the thief.
+an alarm|ən əˈlɑːm|Đặt báo thức|I [set an alarm] for 5 a.m.
+the table|ðə ˈteɪ.bəl|Bày bàn ăn|Can you [set the table] for dinner?
+the scene|ðə siːn|Thiết lập bối cảnh|The first chapter [sets the scene] in old Hanoi.
+a trend|ə trend|Tạo ra xu hướng|Her haircut [set a trend] among students.
+a task|ə tɑːsk|Giao nhiệm vụ|The teacher [set a task] for each group.
+conditions|kənˈdɪʃ.ənz|Đặt ra các điều kiện|The bank [set conditions] for the loan.
+expectations|ˌek.spekˈteɪ.ʃənz|Đặt ra kỳ vọng|Good managers [set expectations] clearly from day one.
+someone free|ˈsʌm.wʌn friː|Trả tự do cho ai|The court [set him free] after two years.
+something in motion|ˈsʌm.θɪŋ ɪn ˈməʊ.ʃən|Khởi động một quá trình|One phone call [set the plan in motion].
+#build|bɪld
+confidence|ˈkɒn.fɪ.dəns|Xây dựng sự tự tin|Speaking every day helps you [build confidence].
+trust|trʌst|Xây dựng lòng tin|It takes years to [build trust].
+relationships|rɪˈleɪ.ʃən.ʃɪps|Xây dựng các mối quan hệ|She is good at [building relationships] with clients.
+a career|ə kəˈrɪər|Xây dựng sự nghiệp|He [built a career] in television.
+a network|ə ˈnet.wɜːk|Xây dựng mạng lưới quan hệ|Events are a good way to [build a network].
+a foundation|ə faʊnˈdeɪ.ʃən|Xây dựng nền tảng|Primary school [builds a foundation] for later learning.
+skills|skɪlz|Phát triển kỹ năng|Volunteering helps students [build skills].
+momentum|məˈmen.təm|Tạo đà phát triển|The campaign is starting to [build momentum].
+consensus|kənˈsen.səs|Tạo sự đồng thuận|A good leader [builds consensus] in the team.
+awareness|əˈweə.nəs|Nâng cao nhận thức|The posters [build awareness] of road safety.
+character|ˈkær.ək.tə|Rèn luyện phẩm chất|They say hard work [builds character].
+muscle|ˈmʌs.əl|Phát triển cơ bắp|Eat more protein to [build muscle].
+strength|streŋθ|Tăng cường sức mạnh|These exercises [build strength] in your legs.
+endurance|ɪnˈdʒʊə.rəns|Rèn luyện sức bền|Long, slow runs [build endurance].
+self-esteem|ˌself.ɪˈstiːm|Nâng cao lòng tự trọng|Praise helps children [build self-esteem].
+independence|ˌɪn.dɪˈpen.dəns|Phát triển tính tự lập|Living alone [builds independence].
+rapport|ræˈpɔː|Xây dựng mối quan hệ hòa hợp|Doctors must [build rapport] with patients.
+credibility|ˌkred.əˈbɪl.ə.ti|Xây dựng uy tín|Honest reviews [build credibility].
+loyalty|ˈlɔɪ.əl.ti|Xây dựng lòng trung thành|Good service [builds loyalty] among customers.
+expertise|ˌek.spɜːˈtiːz|Phát triển chuyên môn|She spent ten years [building expertise] in tax law.
+capacity|kəˈpæs.ə.ti|Nâng cao năng lực|The training [builds capacity] in local hospitals.
+a business|ə ˈbɪz.nɪs|Xây dựng doanh nghiệp|They [built a business] from nothing.
+a brand|ə brænd|Xây dựng thương hiệu|It takes time to [build a brand].
+bridges|ˈbrɪdʒ.ɪz|Tạo dựng sự kết nối|Music can [build bridges] between cultures.
+up savings|ʌp ˈseɪ.vɪŋz|Tích lũy tiền tiết kiệm|We are [building up savings] for a house.
+on success|ɒn səkˈses|Phát triển dựa trên thành công đã đạt được|The new game [builds on the success] of the first one.
+#raise|reɪz
+awareness|əˈweə.nəs|Nâng cao nhận thức|The concert [raised awareness] of climate change.
+a question|ə ˈkwes.tʃən|Đặt ra câu hỏi|The report [raises a question] about safety.
+concerns|kənˈsɜːnz|Nêu lên những mối lo ngại|Parents [raised concerns] about the new school.
+funds|fʌndz|Gây quỹ|We ran 10 km to [raise funds] for the hospital.
+standards|ˈstæn.dədz|Nâng cao tiêu chuẩn|The school wants to [raise standards] in maths.
+an issue|ən ˈɪʃ.uː|Nêu ra vấn đề|I'd like to [raise an issue] at the meeting.
+taxes|ˈtæk.sɪz|Tăng thuế|The government plans to [raise taxes] on tobacco.
+salaries|ˈsæl.ər.iz|Tăng lương|The firm [raised salaries] by 5%.
+objections|əbˈdʒek.ʃənz|Đưa ra ý kiến phản đối|Residents [raised objections] to the new airport.
+doubts|daʊts|Làm dấy lên nghi ngờ|The test results [raised doubts] about the drug.
+the alarm|ði əˈlɑːm|Phát tín hiệu cảnh báo|A neighbour saw smoke and [raised the alarm].
+a child|ə tʃaɪld|Nuôi dạy một đứa trẻ|It isn't easy to [raise a child] alone.
+a family|ə ˈfæm.əl.i|Nuôi dạy con cái|This is a safe town to [raise a family].
+one's voice|wʌnz vɔɪs|Lớn giọng|Please don't [raise your voice] at me.
+one's hand|wʌnz hænd|Giơ tay|[Raise your hand] if you know the answer.
+one's eyebrows|wʌnz ˈaɪ.braʊz|Nhướng mày|She [raised her eyebrows] in surprise.
+prices|ˈpraɪ.sɪz|Tăng giá|The café has [raised prices] again.
+interest rates|ˈɪn.trəst reɪts|Tăng lãi suất|The bank [raised interest rates] to fight inflation.
+capital|ˈkæp.ɪ.təl|Huy động vốn|The start-up [raised capital] from investors.
+revenue|ˈrev.ən.juː|Tạo nguồn thu|The city needs to [raise revenue] for new roads.
+morale|məˈrɑːl|Nâng cao tinh thần|The win [raised morale] in the team.
+hopes|həʊps|Khơi dậy hy vọng|The new drug has [raised hopes] of a cure.
+suspicion|səˈspɪʃ.ən|Làm dấy lên sự nghi ngờ|His nervous smile [raised suspicion].
+the stakes|ðə steɪks|Tăng mức độ rủi ro|The final round [raises the stakes] for both teams.
+the bar|ðə bɑː|Nâng cao chuẩn mực|This phone [raises the bar] for cameras.
+one's profile|wʌnz ˈprəʊ.faɪl|Tăng mức độ hiện diện, danh tiếng|The award [raised her profile] around the world.
+#reach|riːtʃ
+a conclusion|ə kənˈkluː.ʒən|Đi đến kết luận|The experts [reached a conclusion] after months of study.
+a decision|ə dɪˈsɪʒ.ən|Đi đến quyết định|The board has finally [reached a decision].
+a goal|ə gəʊl|Đạt được mục tiêu|He [reached a goal] he had set at 18.
+a target|ə ˈtɑː.gɪt|Đạt được chỉ tiêu|We [reached a target] of 1,000 users.
+a milestone|ə ˈmaɪl.stəʊn|Đạt được cột mốc|The channel [reached a milestone]: one million fans.
+a peak|ə piːk|Đạt đỉnh|Sales [reached a peak] in December.
+a turning point|ə ˈtɜː.nɪŋ pɔɪnt|Đến bước ngoặt|The war had [reached a turning point].
+an audience|ən ˈɔː.di.əns|Tiếp cận khán giả|Short videos can [reach an audience] of millions.
+a destination|ə ˌdes.tɪˈneɪ.ʃən|Đến điểm đích|It took nine hours to [reach a destination] so remote.
+adulthood|ˈæd.ʌlt.hʊd|Vào tuổi trưởng thành|Few of these birds [reach adulthood].
+maturity|məˈtʃʊə.rə.ti|Đạt đến độ trưởng thành|The trees [reach maturity] after 20 years.
+a verdict|ə ˈvɜː.dɪkt|Đi đến phán quyết|The jury [reached a verdict] in two hours.
+a deal|ə diːl|Đạt được thỏa thuận|The two companies [reached a deal] last night.
+a deadlock|ə ˈded.lɒk|Rơi vào thế bế tắc|The talks have [reached a deadlock].
+a plateau|ə ˈplæt.əʊ|Đạt đến mức ổn định, chững lại|After six months my progress [reached a plateau].
+a record high|ə ˈrek.ɔːd haɪ|Đạt mức cao kỷ lục|Gold prices [reached a record high] today.
+a record low|ə ˈrek.ɔːd ləʊ|Chạm mức thấp kỷ lục|Unemployment [reached a record low] this year.
+new heights|njuː haɪts|Vươn tới tầm cao mới|Her fame has [reached new heights].
+#meet|miːt
+a deadline|ə ˈded.laɪn|Hoàn thành đúng thời hạn|We worked all night to [meet a deadline].
+expectations|ˌek.spekˈteɪ.ʃənz|Đáp ứng kỳ vọng|The film didn't [meet expectations].
+requirements|rɪˈkwaɪə.mənts|Đáp ứng yêu cầu|Your application must [meet requirements] on page two.
+a target|ə ˈtɑː.gɪt|Đạt chỉ tiêu|The factory failed to [meet a target] for June.
+criteria|kraɪˈtɪə.ri.ə|Đáp ứng tiêu chí|Only five candidates [met criteria] for the job.
+standards|ˈstæn.dədz|Đáp ứng tiêu chuẩn|All toys must [meet standards] set by the EU.
+demand|dɪˈmɑːnd|Đáp ứng nhu cầu|We can't bake enough bread to [meet demand].
+the costs|ðə kɒsts|Chi trả chi phí|A grant helped her [meet the costs] of her studies.
+resistance|rɪˈzɪs.təns|Gặp phải sự phản đối|The plan [met resistance] from local people.
+expenses|ɪkˈspen.sɪz|Chi trả các khoản chi phí|He took a second job to [meet expenses].
+a quota|ə ˈkwəʊ.tə|Đạt hạn ngạch, chỉ tiêu|Salespeople have to [meet a quota] each month.
+a condition|ə kənˈdɪʃ.ən|Đáp ứng một điều kiện|You must [meet a condition] before you get the loan.
+safety regulations|ˈseɪf.ti ˌreg.jəˈleɪ.ʃənz|Đáp ứng các quy định an toàn|The building doesn't [meet safety regulations].
+with success|wɪð səkˈses|Đạt được thành công|Her first novel [met with success].
+with failure|wɪð ˈfeɪl.jə|Gặp thất bại|All their attempts [met with failure].
+with disaster|wɪð dɪˈzɑː.stə|Gặp phải thảm họa|The expedition [met with disaster] in the mountains.
+one's match|wʌnz mætʃ|Gặp đối thủ ngang tài|The champion finally [met his match].
+someone halfway|ˈsʌm.wʌn ˌhɑːfˈweɪ|Nhượng bộ để đạt được thỏa thuận|I can't pay $500, but I'll [meet you halfway].
+face to face|ˌfeɪs tə ˈfeɪs|Gặp mặt trực tiếp|After a year online, we [met face to face].
+by chance|baɪ tʃɑːns|Tình cờ gặp gỡ|They [met by chance] on a train.
+#gain|geɪn
+experience|ɪkˈspɪə.ri.əns|Tích lũy kinh nghiệm|An internship helps you [gain experience].
+knowledge|ˈnɒl.ɪdʒ|Tiếp thu kiến thức|You can [gain knowledge] by reading widely.
+confidence|ˈkɒn.fɪ.dəns|Có thêm sự tự tin|He has [gained confidence] since joining the club.
+recognition|ˌrek.əgˈnɪʃ.ən|Được công nhận|The artist [gained recognition] late in life.
+popularity|ˌpɒp.jəˈlær.ə.ti|Trở nên phổ biến|Pickleball is [gaining popularity] in Vietnam.
+access to|ˈæk.ses tuː|Có được quyền tiếp cận|Hackers [gained access to] the system.
+an advantage|ən ədˈvɑːn.tɪdʒ|Có được lợi thế|They [gained an advantage] by starting early.
+momentum|məˈmen.təm|Có thêm đà phát triển|The movement is [gaining momentum] across the country.
+support|səˈpɔːt|Nhận được sự ủng hộ|The idea has [gained support] from teachers.
+weight|weɪt|Tăng cân|I [gained weight] over the Tet holiday.
+muscle|ˈmʌs.əl|Tăng khối lượng cơ bắp|He [gained muscle] after months at the gym.
+strength|streŋθ|Có thêm sức mạnh|The storm [gained strength] overnight.
+speed|spiːd|Tăng tốc|The bike [gained speed] down the hill.
+power|paʊə|Có được quyền lực|The party [gained power] in 2010.
+influence|ˈɪn.flu.əns|Có được sức ảnh hưởng|Young voters are [gaining influence].
+respect|rɪˈspekt|Có được sự tôn trọng|She [gained respect] for her honesty.
+trust|trʌst|Có được lòng tin|It took months to [gain trust] from the villagers.
+credibility|ˌkred.əˈbɪl.ə.ti|Có được uy tín|The website [gained credibility] after the awards.
+approval|əˈpruː.vəl|Nhận được sự chấp thuận|The plan has [gained approval] from the council.
+a competitive edge|ə kəmˈpet.ɪ.tɪv edʒ|Có được lợi thế cạnh tranh|Learn a second language to [gain a competitive edge].
+exposure to|ɪkˈspəʊ.ʒə tuː|Có cơ hội tiếp xúc với|Exchange students [gain exposure to] new cultures.
+ground|graʊnd|Dần chiếm ưu thế|Electric cars are [gaining ground] fast.
+#draw|drɔː
+a conclusion|ə kənˈkluː.ʒən|Rút ra kết luận|We can't [draw a conclusion] from one test.
+attention to|əˈten.ʃən tuː|Thu hút sự chú ý đến|The article [drew attention to] air pollution.
+a distinction|ə dɪˈstɪŋk.ʃən|Chỉ ra sự khác biệt|The law [draws a distinction] between theft and robbery.
+a parallel|ə ˈpær.ə.lel|Chỉ ra điểm tương đồng|The author [draws a parallel] between life and chess.
+the line|ðə laɪn|Đặt ra giới hạn|I help a lot, but I [draw the line] at lending money.
+criticism|ˈkrɪt.ɪ.sɪ.zəm|Hứng chịu sự chỉ trích|The advert [drew criticism] from parents.
+a crowd|ə kraʊd|Thu hút đám đông|Street musicians always [draw a crowd].
+interest|ˈɪn.trəst|Thu hút sự quan tâm|The new museum has [drawn interest] from tourists.
+lessons from|ˈles.ənz frəm|Rút ra bài học từ|We should [draw lessons from] our mistakes.
+a picture|ə ˈpɪk.tʃə|Vẽ một bức tranh|My daughter [drew a picture] of our house.
+a diagram|ə ˈdaɪ.ə.græm|Vẽ sơ đồ|[Draw a diagram] to show how it works.
+a map|ə mæp|Vẽ bản đồ|He [drew a map] so I could find his house.
+a sketch|ə sketʃ|Vẽ bản phác thảo|The designer [drew a sketch] of the dress.
+a graph|ə grɑːf|Vẽ biểu đồ|[Draw a graph] of the temperature each day.
+up a plan|ʌp ə plæn|Lập kế hoạch|The manager [drew up a plan] for next year.
+up a list|ʌp ə lɪst|Lập danh sách|Let's [draw up a list] of guests.
+strength from|streŋθ frəm|Lấy sức mạnh từ|She [draws strength from] her family.
+comfort from|ˈkʌm.fət frəm|Tìm thấy sự an ủi từ|He [drew comfort from] his friends' letters.
+support from|səˈpɔːt frəm|Nhận được sự hỗ trợ từ|The party [draws support from] rural areas.
+heavily on|ˈhev.ɪ.li ɒn|Dựa nhiều vào|The novel [draws heavily on] her childhood.
+praise|preɪz|Nhận được lời khen ngợi|The show [drew praise] from critics.
+one's last breath|wʌnz lɑːst breθ|Trút hơi thở cuối cùng|He [drew his last breath] with his children beside him.
+to a close|tuː ə kləʊz|Dần đi đến hồi kết|The summer is [drawing to a close].
+#face|feɪs
+a challenge|ə ˈtʃæl.ɪndʒ|Đối mặt với thử thách|New teachers often [face a challenge] in their first week.
+difficulties|ˈdɪf.ɪ.kəl.tiz|Đối mặt với khó khăn|Many small shops are [facing difficulties].
+criticism|ˈkrɪt.ɪ.sɪ.zəm|Hứng chịu sự chỉ trích|The mayor [faced criticism] over the new road.
+uncertainty|ʌnˈsɜː.tən.ti|Đối mặt với sự bất định|Farmers [face uncertainty] about the harvest.
+pressure|ˈpreʃ.ər|Chịu áp lực|Students [face pressure] to get high marks.
+a crisis|ə ˈkraɪ.sɪs|Đối mặt với khủng hoảng|The country is [facing a crisis] in healthcare.
+the truth|ðə truːθ|Đối diện với sự thật|It's time to [face the truth]: we've lost.
+reality|riˈæl.ə.ti|Đối diện với thực tế|You have to [face reality] and find a job.
+rejection|rɪˈdʒek.ʃən|Đối mặt với sự từ chối|Every writer [faces rejection] at some point.
+opposition|ˌɒp.əˈzɪʃ.ən|Đối mặt với sự phản đối|The bill [faces opposition] in parliament.
+resistance|rɪˈzɪs.təns|Vấp phải sự chống đối|The army [faced resistance] in the north.
+obstacles|ˈɒb.stə.kəlz|Đối mặt với trở ngại|Disabled people [face obstacles] every day.
+a penalty|ə ˈpen.əl.ti|Đối mặt với hình phạt|Drivers who text [face a penalty] of $200.
+a threat|ə θret|Đối mặt với mối đe dọa|Coral reefs [face a threat] from warmer seas.
+a shortage|ə ˈʃɔː.tɪdʒ|Đối mặt với sự thiếu hụt|The hospital is [facing a shortage] of nurses.
+a setback|ə ˈset.bæk|Gặp phải trở ngại, bước lùi|The team [faced a setback] when the captain was injured.
+one's fears|wʌnz fɪəz|Đối diện nỗi sợ của bản thân|She [faced her fears] and jumped.
+the music|ðə ˈmjuː.zɪk|Chấp nhận hậu quả|I broke the window, so I had to [face the music].
+#pose|pəʊz
+a threat|ə θret|Gây ra mối đe dọa|Plastic waste [poses a threat] to sea life.
+a risk|ə rɪsk|Gây ra rủi ro|Smoking [poses a risk] to your health.
+a challenge|ə ˈtʃæl.ɪndʒ|Đặt ra thách thức|The steep path [poses a challenge] to walkers.
+a problem|ə ˈprɒb.ləm|Đặt ra vấn đề|Parking [poses a problem] in the city centre.
+a question|ə ˈkwes.tʃən|Đặt ra câu hỏi|The teacher [posed a question] to the class.
+a danger|ə ˈdeɪn.dʒə|Gây nguy hiểm|Broken glass [poses a danger] to children.
+difficulties|ˈdɪf.ɪ.kəl.tiz|Gây ra khó khăn|English spelling [poses difficulties] for learners.
+a dilemma|ə dɪˈlem.ə|Đặt ra tình thế khó xử|The job offer [posed a dilemma] for her.
+an obstacle|ən ˈɒb.stə.kəl|Tạo ra trở ngại|Lack of money [poses an obstacle] to the project.
+a hazard|ə ˈhæz.əd|Gây ra mối nguy hiểm|Loose wires [pose a hazard] in the office.
+a safety risk|ə ˈseɪf.ti rɪsk|Gây rủi ro về an toàn|The old bridge [poses a safety risk].
+as someone|əz ˈsʌm.wʌn|Giả danh ai đó|The thief [posed as a police officer].
+a potential threat|ə pəˈten.ʃəl θret|Gây ra mối đe dọa tiềm ẩn|The virus [poses a potential threat] to birds.
+for a portrait|fər ə ˈpɔː.trət|Tạo dáng để vẽ chân dung|The queen [posed for a portrait].
+a public health threat|ə ˈpʌb.lɪk helθ θret|Gây ra mối đe dọa đối với sức khỏe cộng đồng|Dirty water [poses a public health threat].
+a major challenge|ə ˈmeɪ.dʒə ˈtʃæl.ɪndʒ|Đặt ra thách thức lớn|An ageing population [poses a major challenge].
+an immediate danger|ən ɪˈmiː.di.ət ˈdeɪn.dʒə|Gây nguy hiểm trước mắt|The fire doesn't [pose an immediate danger] to homes.
+a long-term threat|ə ˌlɒŋˈtɜːm θret|Gây ra mối đe dọa lâu dài|Rising seas [pose a long-term threat] to the coast.
+a legal challenge|ə ˈliː.gəl ˈtʃæl.ɪndʒ|Đặt ra thách thức về pháp lý|The new rule may [pose a legal challenge] for the firm.
+a complex problem|ə ˈkɒm.pleks ˈprɒb.ləm|Đặt ra một vấn đề phức tạp|Online fraud [poses a complex problem] for the police.
+a fundamental question|ə ˌfʌn.dəˈmen.təl ˈkwes.tʃən|Đặt ra một câu hỏi mang tính nền tảng|AI [poses a fundamental question] about creativity.
+a significant barrier|ə sɪgˈnɪf.ɪ.kənt ˈbær.i.ə|Tạo ra rào cản đáng kể|High fees [pose a significant barrier] to poorer students.
+an ethical dilemma|ən ˈeθ.ɪ.kəl dɪˈlem.ə|Đặt ra tình thế tiến thoái lưỡng nan về đạo đức|Animal testing [poses an ethical dilemma].
+#exert|ɪgˈzɜːt
+pressure on|ˈpreʃ.ə ɒn|Gây áp lực lên|Voters are [exerting pressure on] the government.
+authority|ɔːˈθɒr.ə.ti|Thực thi quyền hạn|The new manager tried to [exert authority] too quickly.
+power|paʊə|Sử dụng quyền lực|Large companies [exert power] over small suppliers.
+force|fɔːs|Tác dụng lực|Magnets [exert force] on some metals.
+oneself|wʌnˈself|Gắng sức|Don't [exert yourself] so soon after the operation.
+leverage|ˈliː.vər.ɪdʒ|Dùng lợi thế gây tác động|The union can [exert leverage] during the talks.
+considerable influence|kənˈsɪd.ər.ə.bəl ˈɪn.flu.əns|Gây ảnh hưởng đáng kể|Parents [exert considerable influence] over their children.
+a profound influence|ə prəˈfaʊnd ˈɪn.flu.əns|Tạo ảnh hưởng sâu sắc|His ideas [exerted a profound influence] on modern art.
+political influence|pəˈlɪt.ɪ.kəl ˈɪn.flu.əns|Tạo ảnh hưởng về chính trị|Rich donors can [exert political influence].
+social pressure|ˈsəʊ.ʃəl ˈpreʃ.ə|Gây áp lực xã hội|Friends [exert social pressure] without knowing it.
+#address|əˈdres
+a problem|ə ˈprɒb.ləm|Giải quyết vấn đề|We must [address a problem] before it grows.
+an issue|ən ˈɪʃ.uː|Xử lý một vấn đề|The update [addresses an issue] with the camera.
+concerns|kənˈsɜːnz|Giải quyết mối lo ngại|The headteacher [addressed concerns] about bullying.
+inequality|ˌɪn.ɪˈkwɒl.ə.ti|Giải quyết tình trạng bất bình đẳng|Free education helps [address inequality].
+climate change|ˈklaɪ.mət tʃeɪndʒ|Ứng phó với biến đổi khí hậu|All countries must work together to [address climate change].
+a need|ə niːd|Đáp ứng một nhu cầu|The clinic [addresses a need] in the village.
+the root cause|ðə ruːt kɔːz|Xử lý nguyên nhân gốc rễ|Painkillers don't [address the root cause].
+a question|ə ˈkwes.tʃən|Đề cập hoặc giải đáp câu hỏi|This chapter [addresses a question] many parents ask.
+shortcomings|ˈʃɔːtˌkʌm.ɪŋz|Khắc phục những thiếu sót|The new version [addresses shortcomings] in the old one.
+a gap|ə gæp|Xử lý khoảng trống hoặc sự thiếu hụt|The course [addresses a gap] in teacher training.
+a topic|ə ˈtɒp.ɪk|Đề cập đến một chủ đề|Each talk [addresses a topic] in modern science.
+poverty|ˈpɒv.ə.ti|Giải quyết tình trạng nghèo đói|The charity works to [address poverty].
+unemployment|ˌʌn.ɪmˈplɔɪ.mənt|Giải quyết tình trạng thất nghiệp|New factories may help [address unemployment].
+discrimination|dɪˌskrɪm.ɪˈneɪ.ʃən|Giải quyết tình trạng phân biệt đối xử|The law was written to [address discrimination] at work.
+social injustice|ˈsəʊ.ʃəl ɪnˈdʒʌs.tɪs|Giải quyết bất công xã hội|Her songs [address social injustice].
+environmental degradation|ɪnˌvaɪ.rənˈmen.təl ˌdeg.rəˈdeɪ.ʃən|Giải quyết tình trạng suy thoái môi trường|Planting trees is one way to [address environmental degradation].
+traffic congestion|ˈtræf.ɪk kənˈdʒes.tʃən|Giải quyết tình trạng ùn tắc giao thông|The metro was built to [address traffic congestion].
+food insecurity|fuːd ˌɪn.sɪˈkjʊə.rə.ti|Giải quyết tình trạng mất an ninh lương thực|School meals help [address food insecurity].
+a housing shortage|ə ˈhaʊ.zɪŋ ˈʃɔː.tɪdʒ|Giải quyết tình trạng thiếu nhà ở|The city is building flats to [address a housing shortage].
+public health concerns|ˈpʌb.lɪk helθ kənˈsɜːnz|Giải quyết các mối lo ngại về sức khỏe cộng đồng|The ban [addresses public health concerns] about vaping.
+educational disparities|ˌedʒ.ʊˈkeɪ.ʃən.əl dɪˈspær.ə.tiz|Giải quyết sự chênh lệch trong giáo dục|Online classes may [address educational disparities].
+skills shortages|skɪlz ˈʃɔː.tɪ.dʒɪz|Giải quyết tình trạng thiếu hụt kỹ năng|Better training will [address skills shortages] in construction.
+misconceptions|ˌmɪs.kənˈsep.ʃənz|Làm rõ những quan niệm sai lầm|The video [addresses misconceptions] about vaccines.
+grievances|ˈgriː.vən.sɪz|Giải quyết những bất bình, khiếu nại|Managers met workers to [address grievances].
+criticism|ˈkrɪt.ɪ.sɪ.zəm|Phản hồi những lời chỉ trích|The actor [addressed criticism] of his new film.
+vulnerabilities|ˌvʌl.nər.əˈbɪl.ə.tiz|Khắc phục những điểm dễ bị tổn thương|The patch [addresses vulnerabilities] in the software.
+an audience|ən ˈɔː.di.əns|Phát biểu trước khán giả|She was nervous about [addressing an audience] of 500.
+the nation|ðə ˈneɪ.ʃən|Phát biểu trước toàn quốc|The president will [address the nation] at 8 p.m.
+someone by name|ˈsʌm.wʌn baɪ neɪm|Gọi ai đó bằng tên|The waiter [addressed us by name].
+#hold|həʊld
+a meeting|ə ˈmiː.tɪŋ|Tổ chức cuộc họp|We [hold a meeting] every Monday.
+a conference|ə ˈkɒn.fər.əns|Tổ chức hội nghị|The university will [hold a conference] on education.
+an event|ən ɪˈvent|Tổ chức sự kiện|They [held an event] to welcome new students.
+an election|ən ɪˈlek.ʃən|Tổ chức cuộc bầu cử|The country will [hold an election] in May.
+a conversation|ə ˌkɒn.vəˈseɪ.ʃən|Duy trì cuộc trò chuyện|I can [hold a conversation] in Spanish.
+a debate|ə dɪˈbeɪt|Tổ chức cuộc tranh luận|The school [held a debate] about uniforms.
+a ceremony|ə ˈser.ɪ.mə.ni|Tổ chức buổi lễ|They [held a ceremony] to honour the firefighters.
+a position|ə pəˈzɪʃ.ən|Nắm giữ một chức vụ|She [holds a position] at the Ministry of Health.
+</script>
+<script>
+{
+/* ---------- Dữ liệu ---------- */
+const D=[],G=[],ID={};
+{let g;for(const l of document.getElementById('data').textContent.trim().split('\n')){
+ if(l[0]=='#'){const[v,ipa]=l.slice(1).split('|');G.push(g={v,ipa,ids:[]});continue}
+ const[r,ri,vi,ex]=l.split('|'),id=(g.v+'-'+r).replace(/'/g,'').replace(/[^a-z]+/gi,'-');
+ const c={id,v:g.v,r,p:g.v+' '+r,ipa:'/'+g.ipa+' '+ri+'/',vi,ex};D.push(ID[id]=c);g.ids.push(id)}}
+const VERBS=G.map(g=>g.v);
+/* Động từ khác cũng ghép được với phần sau: không dùng làm đáp án nhiễu */
+const ALT={};
+`a decision:take reach|an effort:exert|a contribution:give|an impression:give get|a promise:give make keep break|an excuse:give have|a suggestion:give have|a commitment:give keep meet break have|an appointment:have keep set get|a complaint:have raise address|a prediction:give|a profit:gain get take reach|a loss:take have face|arrangements:have|a reservation:have get hold|a choice:have get give face|a statement:give|a comparison:draw|the most of:get|responsibility:have|a risk:pose face|advantage of:have|a break:have get give|notes:make keep give|part in:have|control of:have gain get keep take|the initiative:have hold gain|a closer look:have get|effect:have|a chance:get have give take|an interest in:have|a deep breath:draw|a test:do have give set|a nap:have|medication:have get give|a toll on:have|priority over:have get gain|the lead:have gain hold get|permission:have give gain get|a promotion:gain|a job:have take give do|a degree:have do take|in touch with:keep|in touch:get|access to:have gain give get|the impression:have give|a refund:give|a discount:give|a grip:keep take have|revenge:take|a sense of:have give gain|some rest:have take|enough sleep:have|cold feet:have|ready:make|an impact on:make|an influence on:exert|difficulty:face|an opportunity:get take give|a look:take get|a discussion:hold|a preference for:give|doubts about:raise|a point:make|a say in:get give|a headache:get give|a nightmare:get|a rest:take get|a meal:take make get|a shower:take get|homework:have get give set|exercise:take get|a course:take|a survey:take make hold|a calculation:make|a good job:have get|a workout:have get|a secret:have|a record of:have make|a diary:have|the peace:make|an open mind:have|fit:get|quiet:get|calm:get|someone company:give|an eye on:have|up with:get|in mind:have|advice:get take|a presentation:make do hold|an example:set take give|an explanation:have|a warning:have get|a compliment:pay make get take give|an answer:have get|feedback:get|instructions:get take|directions:get|evidence:have|a speech:make|a demonstration:do hold|consent:get gain|notice:get take|something a try:have|the silence:keep|a record:set keep hold break|the news:give get|a contract:make keep have|a habit:make get|a pattern:set|a tradition:keep|a link:build make|even:get|free from:get keep|attention to:give draw pay|a visit to:make|a fine:get face|the bill:get take|taxes:raise pay|a deposit:take make|interest:have gain draw take get pay|a fee:take|a penalty:face take get pay|compensation:get give|a salary:draw get|a commission:get take|the balance:keep|a goal:reach have meet set|a deadline:meet have set|priorities:have|a limit:have reach|a target:reach meet have set|a date:have make|a price:have pay|a budget:have|an agenda:have|a task:have give do|conditions:have meet|expectations:have meet raise set|a standard:have|confidence:gain have get build|trust:gain have build|momentum:gain build|awareness:raise gain build|strength:gain build|muscle:gain build|credibility:gain have build|relationships:have|a network:have|a career:make have|skills:gain have|loyalty:gain|expertise:gain have|capacity:have|a business:have|independence:gain|rapport:have gain|self-esteem:raise gain|endurance:gain|consensus:reach gain|a question:pose address face raise|concerns:address have raise|an issue:address have face raise|standards:set meet raise|funds:gain get|doubts:have|the alarm:give|a child:have|a family:have build|morale:build|hopes:build have|capital:gain build|revenue:gain|prices:set|salaries:pay|objections:have|one's profile:build|suspicion:draw|a conclusion:draw reach|a deal:make|a deadlock:break face reach|an audience:address draw build have gain reach|a verdict:give|requirements:set|criteria:set|a quota:set reach have|a condition:set have|expenses:pay|the costs:pay|resistance:face meet|demand:face|experience:have get build|knowledge:have build get|recognition:get have|an advantage:have take get|support:get have build draw|power:have hold take get exert gain|influence:have exert|respect:have get|approval:get have give|a competitive edge:have build|exposure to:get have|a distinction:make|criticism:face get address draw|a crowd:face|a picture:have take|a diagram:make|a map:make|a sketch:make|a graph:make|praise:gain get give|one's last breath:take|a challenge:have meet pose set take address face|difficulties:have meet address face pose|pressure:have|rejection:meet|opposition:meet|obstacles:meet|a threat:face pose|a shortage:have address|a setback:have|a problem:face address have pose|a danger:face|a dilemma:face have|an obstacle:face|a safety risk:face take|pressure on:keep|authority:have gain|leverage:have gain|a need:meet have|a topic:raise|a meeting:have|a conference:have give|an event:have|a conversation:have make|a debate:have|a ceremony:have|a position:have take gain get|a condition:have set`
+.split('|').forEach(s=>{const[r,v]=s.split(':');ALT[r]=[...new Set([...(ALT[r]||[]),...v.split(' ')])]});
+const alts=c=>{const a=new Set(ALT[c.r]||[]);for(const x of D)if(x.r==c.r)a.add(x.v);
+ if(/(challenge|problem|question|threat|barrier|dilemma|danger)$/.test(c.r))'face address raise have'.split(' ').forEach(v=>a.add(v));
+ if(/influence$/.test(c.r))a.add('have').add('gain');
+ if(c.v=='address')a.add('face');a.delete(c.v);return a};
+/* Các cụm gần nghĩa trong cùng nhóm: không đặt cạnh nhau trong một câu hỏi */
+const NEAR=['make-an-effort make-an-attempt','take-action take-measures take-precautions','take-a-risk take-a-chance','get-a-job get-things-done','have-an-impact-on have-an-influence-on','have-a-discussion have-an-argument','have-difficulty have-a-problem-with','do-the-dishes do-the-washing-up do-the-cleaning do-housework','do-someone-a-favour do-a-favour-for','do-damage-to do-harm-to','keep-a-promise keep-ones-word','keep-pace-with keep-up-with','keep-track-of keep-an-eye-on keep-a-record-of','break-the-law break-the-rules','break-a-cycle break-a-pattern break-a-link','pay-a-fine pay-a-penalty pay-a-fee','set-a-goal set-a-target','set-a-limit set-boundaries set-a-deadline set-a-date','set-conditions set-expectations','build-a-network build-relationships build-rapport build-bridges','raise-doubts raise-suspicion raise-concerns raise-a-question raise-an-issue','raise-standards raise-the-bar','raise-a-child raise-a-family','raise-salaries raise-prices','raise-funds raise-capital raise-revenue','reach-a-goal reach-a-target reach-a-milestone','reach-a-conclusion reach-a-decision reach-a-verdict','meet-the-costs meet-expenses','meet-a-target meet-a-quota','meet-requirements meet-criteria meet-standards meet-a-condition','gain-power gain-influence','gain-support gain-approval','gain-trust gain-respect gain-credibility','draw-attention-to draw-interest draw-a-crowd','draw-a-picture draw-a-sketch draw-a-diagram draw-a-graph','draw-comfort-from draw-support-from draw-strength-from','face-difficulties face-obstacles face-a-setback face-a-challenge','face-opposition face-resistance','face-the-truth face-reality','pose-a-danger pose-a-threat pose-a-hazard pose-a-risk pose-a-safety-risk pose-an-immediate-danger','pose-difficulties pose-a-problem pose-an-obstacle pose-a-challenge pose-a-significant-barrier','pose-a-dilemma pose-an-ethical-dilemma','exert-authority exert-power exert-force','address-a-problem address-an-issue address-concerns address-a-need','address-shortcomings address-a-gap address-vulnerabilities','address-concerns address-grievances'].map(s=>s.split(' '));
+const near=(a,b)=>a.vi==b.vi||NEAR.some(n=>n.includes(a.id)&&n.includes(b.id));
+
+/* ---------- Tiến độ: máy này + tài khoản ---------- */
+const KEY='colloc1',STEP=[0,1,3,7,14,30,60],KNOWN=4;
+const today=()=>{const n=new Date;return Math.floor((n-n.getTimezoneOffset()*6e4)/864e5)};
+let P={c:{},d:{},best:0,set:{n:10,snd:true,type:true,t:0}},ref=null,live=false,saved='Tiến độ lưu trên máy này';
+/* c[id]=[hộp, ngày ôn, lúc sửa] · d[ngày]=[cụm mới, số câu trả lời] */
+const merge=o=>{let more=false,got=false;
+ const c=o.c||{},d=o.d||{};
+ for(const k in c)if(ID[k]&&(!P.c[k]||c[k][2]>P.c[k][2])){P.c[k]=[...c[k]];got=true}
+ for(const k in P.c)if(!c[k]||P.c[k][2]>c[k][2])more=true;
+ for(const k in d){const a=P.d[k]||[0,0];if(d[k][0]>a[0]||d[k][1]>a[1])got=true;P.d[k]=[Math.max(a[0],d[k][0]),Math.max(a[1],d[k][1])]}
+ for(const k in P.d){const a=d[k]||[0,0];if(P.d[k][0]>a[0]||P.d[k][1]>a[1])more=true}
+ if((o.best||0)>P.best){P.best=o.best;got=true}else if(P.best>(o.best||0))more=true;
+ if(o.set&&o.set.t>P.set.t){P.set={...o.set};got=true}else if(P.set.t>(o.set?.t||0))more=true;
+ return{more,got}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)merge(o)}catch{}
+let tm,busy=false,again=false;
+const push=async()=>{if(!ref||!live)return;if(busy){again=true;return}busy=true;
+ try{await ref.set(JSON.parse(JSON.stringify(P)));saved='Tiến độ đã lưu vào tài khoản'}catch{saved='Chưa lưu được vào tài khoản, tiến độ vẫn còn trên máy này'}
+ busy=false;const e=document.getElementById('saved');if(e)e.textContent=saved;if(again){again=false;push()}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}clearTimeout(tm);tm=setTimeout(push,1200)};
+addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(tm);push()}});
+const connect=async()=>{const cl=window.claude;if(!cl?.use)return;
+ const[db,user]=await Promise.all([cl.use('db'),cl.use('user')]);const me=await user?.id();if(!db||!me)return;
+ ref=db.doc('data/users/'+me+'/progress');
+ ref.onSnapshot(s=>{if(s.metadata?.fromCache)return;const r=merge(s.exists?s.data():{});live=true;
+  if(!busy)saved='Tiến độ đã lưu vào tài khoản';if(r.more)save();else try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}
+  if(!S&&!R){if(view()=='home')home();else if(view()=='list'&&r.got)rows()}},()=>{live=false;saved='Tiến độ lưu trên máy này'})};
+const box=id=>P.c[id]?.[0]||0;
+const setBox=(id,b,due)=>{P.c[id]=[b,due??today()+STEP[b],Date.now()]};
+const due=()=>D.filter(c=>box(c.id)&&P.c[c.id][1]<=today()).sort((a,b)=>P.c[a.id][1]-P.c[b.id][1]);
+const count=(i,n=1)=>{const t=today(),a=P.d[t]||[0,0];a[i]+=n;P.d[t]=a};
+const streak=()=>{let t=today(),n=0;if(!P.d[t]?.[1])t--;while(P.d[t]?.[1]){n++;t--}return n};
+/* Cụm mới: xen kẽ 4 nhóm đầu chưa học xong để phải phân biệt động từ */
+const fresh=n=>{const L=G.map(g=>g.ids.filter(i=>!box(i))).filter(a=>a.length),o=[];let k=0;
+ while(o.length<n&&L.length){const w=Math.min(4,L.length);k%=w;o.push(L[k].shift());if(!L[k].length)L.splice(k,1);else k++}return o};
+
+/* ---------- Tiện ích ---------- */
+const $=s=>document.querySelector(s),app=$('#app');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
+const pair=(c,gap,snap)=>`<span class="pair"><span class="v${gap?' gap':''}${snap?' snap':''}">${gap?'?':c.v}</span><span class="r">${c.r}</span></span>`;
+const exm=c=>c.ex.replace(/\[(.+?)\]/,'<mark lang="en">$1</mark>'),cloze=c=>c.ex.replace(/\[.+?\]/,'______');
+const say=c=>`<button class="say" data-a="say" data-id="${c.id}" aria-label="Nghe ${c.p}"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/></svg></button>`;
+let voice=null,tts;const SS=window.speechSynthesis;
+const pick=()=>{const v=SS?.getVoices()||[];voice=v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};pick();SS?.addEventListener?.('voiceschanged',pick);
+const speak=async t=>{if(SS&&voice){SS.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.9;SS.speak(u);return}
+ try{tts??=await window.claude?.use?.('tts');await tts?.speak(t,{language:'en'})}catch{}};
+const auto=c=>{if(P.set.snd)speak(c.p)};
+const view=()=>({speed:'speed',list:'list'})[location.hash.slice(1)]||'home';
+
+/* ---------- Trang chính ---------- */
+let S=null,R=null,tick;
+const todo=()=>{const d=due(),n=fresh(Math.max(0,P.set.n-(P.d[today()]?.[0]||0)));return{d,n}};
+const home=()=>{const{d,n}=todo(),st=streak(),c=d[0]||ID[n[0]]||ID[fresh(1)[0]]||D[0],L=D.filter(x=>box(x.id)).length,K=D.filter(x=>box(x.id)>=KNOWN).length,none=!d.length&&!n.length,left=D.length-L;
+ app.innerHTML=`<div class="home"><div><h1>${none?'Xong bài hôm nay':'Buổi học hôm nay'}</h1>
+ ${none?`<p>Bạn đã học đủ số cụm mới và không còn cụm nào đến hạn ôn.</p>`:`<div class="nums"><div><b>${n.length}</b>cụm mới</div><div><b>${d.length}</b>cần ôn</div><div><b>~${Math.max(1,Math.round((n.length*30+d.length*10)/60))}</b>phút</div></div>`}
+ <div class="row">${none?(left?`<button class="go" data-a="more">Học thêm ${Math.min(P.set.n,left)} cụm mới</button>`:`<button class="go" data-a="mix">Ôn ngẫu nhiên 15 cụm</button>`):'<button class="go" data-a="start">Bắt đầu</button>'}${st?`<span>${st} ngày liên tiếp</span>`:''}</div></div>
+ <div class="next">${pair(c)}<div class="row">${say(c)}<span class="ipa">${c.ipa}</span></div><p class="ask" style="margin:0"><b>${c.vi}</b><br>${exm(c)}</p></div></div>
+ <h2>21 nhóm động từ</h2><p>Đã học ${L} trên ${D.length} cụm, nhớ vững ${K}. Chọn một nhóm để xem hoặc học riêng.</p>
+ <div class="groups">${G.map(g=>{const k=g.ids.filter(box).length;return`<button data-a="group" data-g="${g.v}"><b lang="en">${g.v}</b><span class="bar"><i style="width:${k/g.ids.length*100}%"></i></span><small>${k}/${g.ids.length} đã học</small></button>`}).join('')}</div>
+ <h2>Cài đặt</h2><div class="set"><label>Cụm mới mỗi ngày <select id="setn">${[5,10,15,20,30].map(x=>`<option${x==P.set.n?' selected':''}>${x}</option>`).join('')}</select></label>
+ <label><input type="checkbox" id="setsnd"${P.set.snd?' checked':''}> Tự phát âm</label><label><input type="checkbox" id="settype"${P.set.type?' checked':''}> Có bài gõ lại cả cụm</label>
+ <span class="soft" id="saved" role="status">${saved}</span>${window.claude?'':'<button data-a="backup">Sao lưu tiến độ ra tệp</button><button data-a="restore">Khôi phục từ tệp</button>'}</div>`};
+
+/* ---------- Buổi học ---------- */
+/* mục: [id, kiểu]; kiểu: new giới thiệu · verb chọn động từ · mean chọn cụm · type gõ */
+const begin=(rev,neu,o={})=>{const q=[],T=P.set.type?'type':'mean',V=o.one?'mean':'verb';
+ for(const c of shuf(rev))q.push([c.id,box(c.id)>1?T:V]);
+ for(let i=0;i<neu.length;i+=5){const b=neu.slice(i,i+5);b.forEach(x=>q.push([x,'new']));shuf(b).forEach(x=>q.push([x,V]));shuf(b).forEach(x=>q.push([x,T]))}
+ if(!q.length)return;S={q,i:0,g:{},w:[],ok:0,all:0,neu:[],practice:!!o.practice,a:null};if(view()!='home')location.hash='home';else step()};
+const startGroup=v=>{const g=G.find(x=>x.v==v).ids,d=due().filter(c=>c.v==v),n=g.filter(i=>!box(i)).slice(0,P.set.n);
+ if(d.length||n.length)begin(d,n,{one:1});else begin(shuf(g).slice(0,15).map(i=>ID[i]),[],{one:1,practice:1})};
+const options=(c,k)=>{if(k=='verb'){const x=alts(c);return shuf([c.v,...shuf(VERBS.filter(v=>v!=c.v&&!x.has(v))).slice(0,3)])}
+ return shuf([c,...shuf(G.find(g=>g.v==c.v).ids.map(i=>ID[i]).filter(x=>x!=c&&!near(x,c))).slice(0,3)]).map(x=>x.id)};
+const step=()=>{clearTimeout(tick);if(S.i>=S.q.length)return finish();S.a=null;S.o=null;S.hint=false;S.draft='';S.note='';
+ const[id,k]=S.q[S.i];if(k=='verb'||k=='mean')S.o=options(ID[id],k);draw();if(k=='new')auto(ID[id]);scrollTo(0,0)};
+const hintOf=c=>c.p.split(' ').map(w=>w[0]+w.slice(1).replace(/[a-z]/g,'_')).join('  ');
+const draw=()=>{const[id,k]=S.q[S.i],c=ID[id],a=S.a;let h;
+ if(k=='new')h=`<p class="soft" style="margin:0">Cụm mới</p>${pair(c)}<div class="row">${say(c)}<span class="ipa">${c.ipa}</span></div><p class="ask">${c.vi}</p><p class="ex">${exm(c)}</p><div class="row"><button class="go" data-a="next" id="next">Tiếp tục</button><button data-a="known">Tôi biết cụm này rồi</button></div>`;
+ else if(k=='verb')h=`<p class="ask">${c.vi}</p>${pair(c,!a,a)}<div class="opts verbs">${S.o.map((v,i)=>`<button data-a="ans" data-v="${v}" ${a?'disabled':''} class="${a?(v==c.v?'right':v==a.v?'bad':''):''}">${v}</button>`).join('')}</div>`;
+ else if(k=='mean')h=`<p class="soft" style="margin:0">Cụm nào có nghĩa là</p><p class="ask">${c.vi}</p><div class="opts">${S.o.map(v=>`<button data-a="ans" data-v="${v}" ${a?'disabled':''} class="${a?(v==id?'right':v==a.v?'bad':''):''}">${ID[v].p}</button>`).join('')}</div>`;
+ else h=`<p class="soft" style="margin:0">Gõ cả cụm ở dạng nguyên thể</p><p class="ask">${c.vi}</p>${a?pair(c):`<p class="ex" lang="en">${cloze(c)}</p><form id="tf"><input type="text" id="ti" aria-label="Cụm tiếng Anh" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(S.draft)}"><button class="go">Kiểm tra</button></form><p class="note" role="status">${S.note}</p>${S.hint?`<p class="ex ipa">${hintOf(c)}</p>`:'<button class="plain" data-a="hint">Gợi ý chữ cái đầu</button>'}<button class="plain" data-a="skip">Không nhớ, xem đáp án</button>`}`;
+ if(a)h+=`<div class="fb" role="status"><strong class="${a.ok?'good':'wrong'}">${a.ok?(a.near?`Đúng, nhưng xem lại chính tả: bạn gõ “${esc(a.v)}”`:'Đúng rồi'):a.v&&k=='type'?`Chưa đúng, bạn gõ “${esc(a.v)}”`:'Chưa đúng, lát nữa sẽ hỏi lại'}</strong><div class="row">${say(c)}<b lang="en">${c.p}</b><span class="ipa">${c.ipa}</span></div><p style="margin:0">${exm(c)}</p><div><button class="go" data-a="next" id="next">Tiếp tục</button></div></div>`;
+ app.innerHTML=`<div class="stage"><div class="top"><button data-a="quit">Dừng</button><span class="bar" role="progressbar" aria-label="Tiến độ buổi học" aria-valuenow="${S.i}" aria-valuemax="${S.q.length}"><i style="width:${S.i/S.q.length*100}%"></i></span><span>${S.i+1}/${S.q.length}</span></div><div class="q">${h}</div></div>`;
+ ($('#next')||$('#ti'))?.focus({preventScroll:!a})};
+const grade=(id,ok)=>{count(1);S.all++;if(ok)S.ok++;else if(!S.w.includes(id))S.w.push(id);
+ if(!S.g[id]){S.g[id]=1;const b=box(id);
+  if(!b){setBox(id,1);count(0);S.neu.push(id)}
+  else if(!S.practice)ok?setBox(id,Math.min(6,b+(S.hint?0:1))):setBox(id,1);
+  else if(!ok)setBox(id,1)}
+ save()};
+const answer=(v,ok,nearly)=>{const[id,k]=S.q[S.i];S.a={v,ok,near:nearly};grade(id,ok);
+ if(!ok)S.q.splice(Math.min(S.q.length,S.i+4),0,[id,k]);draw();auto(ID[id]);
+ if(ok&&k!='type'){const at=S.i,s=S;tick=setTimeout(()=>{if(S==s&&S.i==at&&S.a){S.i++;step()}},2600)}};
+const ANY=/^(someone|somebody|sb|me|you|him|her|us|them|something|sth|it|one'?s|my|your|his|our|their|its|someone's|somebody's|sb's|oneself|yourself|myself|himself|herself|ourselves|themselves)$/;
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z' -]/g,' ').replace(/-/g,' ').trim().split(/\s+/).map(w=>ANY.test(w)?'@':w.replace(/^favor$/,'favour').replace(/^installments$/,'instalments')).join(' ');
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(n[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!=b[j-1]));p=n}return p[b.length]};
+const check=raw=>{const c=ID[S.q[S.i][0]],t=norm(raw),want=norm(c.p);if(!t)return;
+ if(t==want)return answer(raw,true);
+ const other=D.find(x=>x!=c&&norm(x.p)==t),v=t.split(' ')[0];
+ if(other||alts(c).has(v)&&t.slice(v.length+1)==norm(c.r)){S.draft=raw;S.hint=true;S.note=other?`“${other.p}” là cụm khác (${other.vi.toLowerCase()}). Thử lại theo gợi ý nhé.`:`“${v} ${c.r}” cũng dùng được, nhưng thẻ này cần động từ khác.`;draw();$('#ti').select();return}
+ if(v==c.v&&want.length>7&&lev(t,want)<2)return answer(raw,true,true);
+ answer(raw,false)};
+const finish=()=>{const s=S;S=null;const w=s.w.map(i=>ID[i]);R={w:s.w};
+ app.innerHTML=`<div class="stage"><h1>Hoàn thành buổi học</h1><div class="nums"><div><b>${s.neu.length}</b>cụm mới</div><div><b>${s.all?Math.round(s.ok/s.all*100):100}%</b>trả lời đúng</div><div><b>${streak()}</b>ngày liên tiếp</div></div>
+ ${w.length?`<h2>Cần để ý thêm</h2><div class="list">${w.map(item).join('')}</div>`:'<p>Bạn không sai cụm nào.</p>'}
+ <div class="row" style="margin-top:20px"><button class="go" data-a="home" id="next">Về trang chính</button>${w.length?'<button data-a="redo">Luyện lại các cụm sai</button>':''}</div></div>`;$('#next').focus({preventScroll:true});scrollTo(0,0)};
+
+/* ---------- Phản xạ 60 giây ---------- */
+let F=null;
+const speedHome=()=>{app.innerHTML=`<div class="stage"><h1>Phản xạ 60 giây</h1><p>Chọn thật nhanh động từ đi với phần còn lại. Trả lời sai thì mất 3 giây.</p>
+ <div class="q" style="justify-items:start;margin-block:26px">${pair(D[0],true)}</div>
+ <div class="row"><button class="go" data-a="race" id="next">Bắt đầu</button>${P.best?`<span>Kỷ lục của bạn: ${P.best} câu đúng</span>`:''}</div></div>`};
+const race=()=>{const l=D.filter(c=>box(c.id));F={pool:shuf(l.length>=20?l:D),i:0,ok:0,w:[],end:Date.now()+6e4,a:null};R={w:[]};raceQ();clearInterval(F.t);F.t=setInterval(()=>{if(!F)return;const s=Math.max(0,Math.ceil((F.end-Date.now())/1000)),e=$('#sec');if(e)e.textContent=s+' giây';const b=$('#sb');if(b)b.style.width=s/60*100+'%';if(!s)raceEnd()},200)};
+const raceQ=()=>{if(!F)return;F.c=F.pool[F.i++%F.pool.length];F.a=null;F.o=options(F.c,'verb');raceDraw()};
+const raceDraw=()=>{const c=F.c,a=F.a,s=Math.max(0,Math.ceil((F.end-Date.now())/1000));app.innerHTML=`<div class="stage"><div class="top"><button data-a="stoprace">Dừng</button><span class="bar"><i id="sb" style="width:${s/60*100}%"></i></span><span id="sec">${s} giây</span><b>${F.ok} đúng</b></div><div class="q"><p class="ask">${c.vi}</p>${pair(c,!a,a)}<div class="opts verbs">${F.o.map(v=>`<button data-a="rans" data-v="${v}" ${a?'disabled':''} class="${a?(v==c.v?'right':v==a?'bad':''):''}">${v}</button>`).join('')}</div></div></div>`};
+const raceAns=v=>{if(F.a)return;const f=F,ok=v==F.c.v;F.a=v;if(ok)F.ok++;else{F.end-=3000;if(!F.w.includes(F.c.id))F.w.push(F.c.id)}raceDraw();setTimeout(()=>{if(F==f)raceQ()},ok?300:1400)};
+const raceEnd=()=>{const f=F;clearInterval(f.t);F=null;const rec=f.ok>P.best;if(rec)P.best=f.ok;if(f.ok)count(1,f.ok);save();R={w:f.w};
+ app.innerHTML=`<div class="stage"><h1>${rec?'Kỷ lục mới':'Hết giờ'}</h1><div class="nums"><div><b class="big">${f.ok}</b>câu đúng</div><div><b class="big">${P.best}</b>kỷ lục</div></div>${f.w.length?`<h2>Các cụm đã sai</h2><div class="list">${f.w.map(i=>item(ID[i])).join('')}</div>`:''}<div class="row" style="margin-top:20px"><button class="go" data-a="race">Chơi lại</button>${f.w.length?'<button data-a="redo">Luyện các cụm sai</button>':''}</div></div>`;scrollTo(0,0)};
+
+/* ---------- Danh sách ---------- */
+let L={g:'',q:'',s:'',h:''};
+const ST=b=>!b?'Chưa học':b>=KNOWN?'Nhớ vững':'Đang học';
+const item=c=>`<div class="it">${say(c)}<div class="en"><b lang="en"><i>${c.v}</i> ${c.r}</b><span class="ipa">${c.ipa}</span></div><div class="d"><p class="m">${c.vi}</p><p class="x" lang="en">${exm(c)}</p></div><button class="st${box(c.id)>=KNOWN?' on':''}" data-a="mark" data-id="${c.id}" title="Bấm để đổi giữa Nhớ vững và Chưa học">${ST(box(c.id))}</button></div>`;
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const found=()=>{const q=plain(L.q.trim());return D.filter(c=>(!L.g||c.v==L.g)&&(!q||plain(c.p+' '+c.vi).includes(q))&&(!L.s||ST(box(c.id))==L.s))};
+const list=()=>{app.innerHTML=`<h1>Danh sách</h1><div class="tools"><input type="search" id="lq" placeholder="Tìm tiếng Anh hoặc tiếng Việt" aria-label="Tìm" value="${esc(L.q)}">
+ <select id="lg" aria-label="Nhóm"><option value="">Tất cả các nhóm</option>${G.map(g=>`<option value="${g.v}"${L.g==g.v?' selected':''}>${g.v} (${g.ids.length})</option>`).join('')}</select>
+ <select id="ls" aria-label="Trạng thái"><option value="">Mọi trạng thái</option>${['Chưa học','Đang học','Nhớ vững'].map(s=>`<option${L.s==s?' selected':''}>${s}</option>`).join('')}</select>
+ <select id="lh" aria-label="Che để tự kiểm tra"><option value="">Không che</option><option value="hv"${L.h=='hv'?' selected':''}>Che nghĩa</option><option value="he"${L.h=='he'?' selected':''}>Che tiếng Anh</option></select></div>
+ <div class="row" style="margin-bottom:14px"><button class="go" data-a="learng" id="learng"></button><span id="ln" role="status"></span></div><div id="rows"></div>`;rows()};
+const rows=()=>{const f=found(),b=$('#learng');b.hidden=!L.g;b.textContent='Học nhóm '+L.g;$('#ln').textContent=f.length+' cụm'+(L.h?'. Bấm vào chỗ mờ để xem.':'');$('#rows').className='list '+L.h;$('#rows').innerHTML=f.map(item).join('')||'<p style="padding:20px;margin:0">Không tìm thấy cụm nào. Thử từ khác hoặc bỏ bớt bộ lọc.</p>'};
+addEventListener('claude:export',e=>{if($('#rows'))e.detail.setRows('#rows',D.map(c=>({'Cụm':c.p,'Phiên âm':c.ipa,'Nghĩa':c.vi,'Ví dụ':c.ex.replace(/[\[\]]/g,''),'Trạng thái':ST(box(c.id))})))});
+
+/* ---------- Sự kiện ---------- */
+const route=()=>{const v=view();if(v!='home'&&S){S=null;clearTimeout(tick)}if(F){clearInterval(F.t);F=null}R=null;
+ document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(S)step();else({home,speed:speedHome,list})[v]();scrollTo(0,0)};
+addEventListener('hashchange',route);
+document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash==(location.hash||'#home')){S=null;clearTimeout(tick);route()}});
+/* Sao lưu và khôi phục: chỉ có ở bản chạy ngoài Claude */
+const backup=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(P)],{type:'application/json'}));a.download='tien-do-collocations.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+const restore=()=>{const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{let m='Tệp này không phải tệp sao lưu tiến độ';try{const o=JSON.parse(await f.files[0].text());if(o?.c&&o.d){merge(o);save();m='Đã khôi phục tiến độ từ tệp'}}catch{}home();$('#saved').textContent=m};f.click()};
+const act={backup,restore,say:e=>speak(ID[e.dataset.id].p),start:()=>{const{d,n}=todo();begin(d,n)},more:()=>begin([],fresh(P.set.n)),mix:()=>begin(shuf(D).slice(0,15),[],{practice:1}),
+ group:e=>{L={g:e.dataset.g,q:'',s:'',h:''};location.hash='list'},learng:()=>startGroup(L.g),
+ next:()=>{S.i++;step()},hint:()=>{S.hint=true;S.draft=$('#ti').value;draw()},skip:()=>answer('',false),
+ known:()=>{const id=S.q[S.i][0];setBox(id,KNOWN);count(1);save();S.q=S.q.filter((x,j)=>j<S.i||x[0]!=id);step()},
+ ans:e=>{if(S.a)return;const[id,k]=S.q[S.i];answer(e.dataset.v,e.dataset.v==(k=='verb'?ID[id].v:id))},
+ quit:()=>{S=null;clearTimeout(tick);home()},home:()=>{R=null;home()},redo:()=>begin([],[...R.w],{practice:1}),
+ race,rans:e=>raceAns(e.dataset.v),stoprace:()=>raceEnd(),
+ mark:e=>{const id=e.dataset.id,on=box(id)>=KNOWN;setBox(id,on?0:KNOWN,on?0:undefined);save();e.className='st'+(on?'':' on');e.textContent=ST(box(id))}};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)return act[b.dataset.a](b);const m=e.target.closest('.hv .m,.he .en');if(m){m.classList.toggle('show')}});
+app.addEventListener('submit',e=>{e.preventDefault();check($('#ti').value)});
+app.addEventListener('input',e=>{const t=e.target;if(t.id=='lq'){L.q=t.value;rows()}else if(t.id=='ti')S.draft=t.value});
+app.addEventListener('change',e=>{const t=e.target,k={lg:'g',ls:'s',lh:'h'}[t.id];if(k){L[k]=t.value;rows();return}
+ if(/^set/.test(t.id)){const x=P.set;if(t.id=='setn')x.n=+t.value;if(t.id=='setsnd')x.snd=t.checked;if(t.id=='settype')x.type=t.checked;x.t=Date.now();save();home()}});
+addEventListener('keydown',e=>{if(e.target.matches('input,select')||e.ctrlKey||e.metaKey||e.altKey)return;const o=app.querySelectorAll('.opts button:not(:disabled)')[e.key-1];if(o)o.click()});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,L}));
+const start=d=>{if(d?.L)L=d.L;if(d?.S){S=d.S}
+ if(S&&view()=='home'){document.querySelector('nav a').setAttribute('aria-current','page');draw()}else{S=null;route()}connect().catch(()=>{})};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
